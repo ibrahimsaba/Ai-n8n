@@ -1,0 +1,200 @@
+@{
+    ViewData["Title"] = "Ask AI Assistant";
+}
+
+<div class="ask-container">
+    <div class="ask-header">
+        <h1>🤖 AI Assistant</h1>
+        <p class="subtitle">Ask me anything and I'll help you!</p>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-error">
+            <strong>⚠️ Error:</strong> @ViewBag.Error
+        </div>
+    }
+
+    <form method="post" asp-action="Ask" asp-controller="Workflow" class="ask-form">
+        @Html.AntiForgeryToken()
+        
+        <div class="form-group">
+            <label for="prompt">Your Question</label>
+            <textarea 
+                id="prompt" 
+                name="prompt" 
+                rows="6" 
+                placeholder="Type your question here... (e.g., What is machine learning?)" 
+                required
+                maxlength="4000"
+                class="form-control"></textarea>
+            <small class="form-text">Maximum 4000 characters</small>
+        </div>
+
+        <div class="form-group">
+            <label for="language">Response Language</label>
+            <select id="language" name="language" class="form-control">
+                <option value="en" selected>English</option>
+                <option value="ar">العربية (Arabic)</option>
+            </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="useRag" name="useRag" value="true">
+                <span>Use RAG (Retrieval-Augmented Generation)</span>
+            </label>
+            <small class="form-text">Enable to search knowledge base for enhanced responses</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <span class="btn-icon">✨</span>
+                Ask AI
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .ask-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .ask-header {
+        text-align: center;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+    .ask-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    .ask-form {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-text {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.875rem;
+        color: #666;
+    }
+
+    .checkbox-group {
+        margin-top: 20px;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    .form-actions {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .btn {
+        padding: 14px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+    .btn-icon {
+        font-size: 1.3rem;
+    }
+
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .alert-error {
+        background-color: #fee;
+        color: #c33;
+        border: 2px solid #fcc;
+    }
+</style>
